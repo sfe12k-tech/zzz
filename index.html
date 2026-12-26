@@ -33,7 +33,7 @@ header{--c:var(--tarp);color:#fff;flex:none;display:flex;align-items:center;gap:
 #clock i{display:block;height:100%;background:var(--gold);transform-origin:left}
 .hb{height:44px;padding:0 14px;border-radius:12px;background:#fff;color:var(--tarp2);font-size:16px;white-space:nowrap}
 .hb.sq{width:44px;padding:0;display:grid;place-items:center}
-#scal{flex:none;height:18px;margin:0 -100vmax;background:repeating-linear-gradient(90deg,var(--tarp) 0 26px,#fff 26px 52px);-webkit-mask:radial-gradient(circle at 13px 4px,#000 13px,#0000 13.5px) 0 0/26px 18px;mask:radial-gradient(circle at 13px 4px,#000 13px,#0000 13.5px) 0 0/26px 18px}
+#scal{position:relative;z-index:1;pointer-events:none;flex:none;height:18px;margin:0 -100vmax;background:repeating-linear-gradient(90deg,var(--tarp) 0 26px,#fff 26px 52px);-webkit-mask:radial-gradient(circle at 13px 4px,#000 13px,#0000 13.5px) 0 0/26px 18px;mask:radial-gradient(circle at 13px 4px,#000 13px,#0000 13.5px) 0 0/26px 18px}
 </style>
 <header class="wide">
  <div id="money">0원</div>
@@ -224,10 +224,11 @@ function buildGrill(){
  <svg viewBox="0 0 150 92"><rect x="3" y="2" width="144" height="88" rx="12" fill="#5a5350"/><rect x="3" y="2" width="144" height="82" rx="12" fill="#48423f"/>
  <g transform="translate(14 3)"><use href="#fs" fill="#1b1716"/><ellipse class="sp" cx="60" cy="42" rx="0" ry="0" fill="#f7d58c"/><g clip-path="url(#fc)"><circle class="a" cx="60" cy="42" r="0" fill="#ffe7ad"/><g class="tp" style="display:none"><ellipse cx="60" cy="42" rx="27" ry="16"/><circle cx="42" cy="38" r="10"/><circle cx="77" cy="45" r="11"/><path d="M46 34q8-6 16-3" stroke="#fff" stroke-opacity=".45" stroke-width="4" fill="none" stroke-linecap="round"/></g><circle class="b" cx="60" cy="42" r="0" fill="#fff0c4"/></g><use href="#fs" fill="none" stroke="#211c1a" stroke-width="3"/></g>
  <g class="lid" style="display:none;transform-origin:75px 46px"><rect x="3" y="2" width="144" height="88" rx="12" fill="#1b1716"/><rect class="hc" x="3" y="2" width="144" height="83" rx="12"/><path d="M14 8h122" stroke="#fff" stroke-opacity=".4" stroke-width="4" stroke-linecap="round"/><g class="rel" style="transform-origin:75px 44px"><g transform="translate(14 3)"><use href="#fs" fill="#000" fill-opacity=".16" stroke="#000" stroke-opacity=".45" stroke-width="3"/><use href="#fd" stroke="#000" stroke-opacity=".4"/></g></g>
+ <g class="tag"><rect y="28" height="34" rx="17" fill="#fff6ea" stroke="#3a1f1c" stroke-width="2.5"/><circle cy="45" r="9" stroke="#3a1f1c" stroke-width="2"/><text y="53.5" font-size="24" fill="#3a1f1c"></text></g>
  <g class="smk" style="display:none" fill="#efe4da"><circle class="smoke" cx="50" cy="28" r="10"/><circle class="smoke" style="animation-delay:-.4s" cx="78" cy="22" r="13"/><circle class="smoke" style="animation-delay:-.8s" cx="102" cy="30" r="9"/></g></g></svg></button>`
  :i==n?`<button class="lock" data-lock>+ 틀 추가<br>${won(UPS[0].c[L('mold')])}</button>`:'<div class="lock" style="border-color:#3a3432"></div>').join('');
  while(M.length<n)M.push(nm());M.length=n;
- M.forEach((m,i)=>{const e=$('grill').children[i],q=s=>e.querySelector(s);m.e=e;m.r={t:q('span'),z:q('u'),i:q('.g i'),em:q('em'),a:q('.a'),b:q('.b'),sp:q('.sp'),tp:q('.tp'),lid:q('.lid'),hc:q('.hc'),rel:q('.rel'),smk:q('.smk')};m.l=''})}
+ M.forEach((m,i)=>{const e=$('grill').children[i],q=s=>e.querySelector(s);m.e=e;m.r={t:q('span'),z:q('u'),i:q('.g i'),em:q('em'),a:q('.a'),b:q('.b'),sp:q('.sp'),tp:q('.tp'),lid:q('.lid'),hc:q('.hc'),rel:q('.rel'),smk:q('.smk'),tag:q('.tag')};m.tg='';m.l=''})}
 const mix=(a,b,t)=>'rgb('+a.map((x,i)=>Math.round(x+(b[i]-x)*t))+')';
 function heat(h){const y=Y(),w=W(),A=[112,104,100],B=[255,201,40],C=[214,34,20];return h<y*.7?mix(A,[150,120,84],h/(y*.7)):h<y?mix([150,120,84],B,(h-y*.7)/(y*.3)):h<y+w?mix(B,B,0):mix(B,C,cl((h-y-w)/RED,0,1))}
 function drawM(m,i){const r=m.r;let l,c='m',g=0,z=[lo(),hi()];
@@ -241,7 +242,7 @@ function drawM(m,i){const r=m.r;let l,c='m',g=0,z=[lo(),hi()];
  r.a.setAttribute('r',R(m.b1));r.b.setAttribute('r',R(m.b2));const ov=Math.max(m.b1,m.b2)-hi();
  r.sp.setAttribute('rx',ov>0?58+ov*.8:0);r.sp.setAttribute('ry',ov>0?36+ov*.45:0);
  r.tp.style.display=m.top?'':'none';if(m.top)r.tp.setAttribute('fill',T[m.top].c);
- const cook=m.st>1;r.lid.style.display=cook?'':'none';if(cook){r.hc.setAttribute('fill',m.st==4?'#c91f12':heat(m.h));r.rel.style.transform=m.st==3?'scaleX(-1)':''}
+ const cook=m.st>1;r.lid.style.display=cook?'':'none';if(cook){if(m.tg!=m.top){m.tg=m.top;const[b,o,x]=r.tag.children,n=T[m.top].n,w=n.length*24+44,l=75-w/2;b.setAttribute('x',l);b.setAttribute('width',w);o.setAttribute('cx',l+19);o.setAttribute('fill',T[m.top].c);x.setAttribute('x',l+33);x.textContent=n}r.hc.setAttribute('fill',m.st==4?'#c91f12':heat(m.h));r.rel.style.transform=m.st==3?'scaleX(-1)':''}
  r.smk.style.display=m.st==4||(cook&&m.h>Y()+W()+RED*.4)?'':'none'}
 const fs=v=>v>=lo()&&v<=hi()?1:v>hi()?.6:v/lo()*.9;
 const cs=h=>h>=Y()&&h<Y()+W()?1:.6;
